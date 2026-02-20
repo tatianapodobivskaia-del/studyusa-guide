@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>StudyUSA Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#6C5CE7;--p2:#a29bfe;--p3:#dfe6e9;--acc:#00cec9;--warm:#fdcb6e;--pink:#e17055;--bg:#fafafa;--card:#fff;--txt:#2d3436;--gray:#636e72;--radius:16px;--sh:0 4px 24px rgba(108,92,231,.1)}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:var(--p)}
+
+/* NAV */
+.nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);z-index:999;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.logo{font-weight:800;font-size:1.3em;background:linear-gradient(135deg,var(--p),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lang-sel{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lang-btn{padding:5px 10px;border:2px solid transparent;border-radius:10px;background:var(--p3);cursor:pointer;font-size:.78em;font-weight:600;color:var(--gray);transition:all .2s}
+.lang-btn:hover,.lang-btn.active{background:var(--p);color:#fff;border-color:var(--p)}
+
+/* HERO */
+.hero{padding:130px 20px 80px;text-align:center;background:linear-gradient(135deg,#6C5CE7 0%,#a29bfe 40%,#00cec9 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:80px;background:var(--bg);border-radius:50% 50% 0 0;transform:scaleX(1.5)}
+.hero-emoji{font-size:3.5em;margin-bottom:16px;display:block;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero h1{font-size:2.6em;font-weight:800;margin-bottom:14px;letter-spacing:-.5px}
+.hero p{font-size:1.15em;opacity:.92;max-width:620px;margin:0 auto 28px}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:8px 22px;border-radius:50px;font-size:.88em;border:1px solid rgba(255,255,255,.3);margin-bottom:18px}
+.cta{display:inline-block;background:#fff;color:var(--p);padding:14px 38px;border-radius:50px;font-weight:700;font-size:1.05em;transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:40px;padding:50px 20px 20px;flex-wrap:wrap}
+.stat{text-align:center;animation:fadeIn .8s forwards}
+.stat-n{font-size:2.4em;font-weight:800;background:linear-gradient(135deg,var(--p),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-l{font-size:.82em;color:var(--gray);margin-top:2px}
+
+/* SECTIONS */
+.section{padding:60px 20px;max-width:920px;margin:0 auto}
+.stitle{text-align:center;font-size:2em;font-weight:800;margin-bottom:6px}
+.ssub{text-align:center;color:var(--gray);margin-bottom:45px;font-size:1em}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:24px}
+.step{display:flex;gap:20px;align-items:flex-start;opacity:0;animation:slideUp .5s forwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.step:nth-child(1){animation-delay:.1s}.step:nth-child(2){animation-delay:.15s}.step:nth-child(3){animation-delay:.2s}.step:nth-child(4){animation-delay:.25s}.step:nth-child(5){animation-delay:.3s}.step:nth-child(6){animation-delay:.35s}.step:nth-child(7){animation-delay:.4s}
+.step-num{min-width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--acc));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.1em;box-shadow:0 4px 14px rgba(108,92,231,.25);flex-shrink:0}
+.step-card{flex:1;background:var(--card);border-radius:var(--radius);padding:22px 26px;box-shadow:var(--sh);transition:all .3s;border:1px solid #f0f0f0}
+.step-card:hover{transform:translateX(5px);box-shadow:0 8px 30px rgba(108,92,231,.15)}
+.step-card h3{font-size:1.08em;margin-bottom:6px}
+.step-card p{color:var(--gray);font-size:.9em}
+.tip{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#dfe6e9,#ffeaa7);padding:5px 14px;border-radius:8px;font-size:.78em;font-weight:600;color:#636e72}
+
+/* CHECKLIST */
+.cl-box{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--sh);max-width:700px;margin:30px auto 0;border:1px solid #f0f0f0}
+.cl-box h3{font-size:1.05em;margin-bottom:14px;color:var(--p)}
+.cl-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f5f5f5;cursor:pointer;user-select:none;transition:opacity .2s}
+.cl-item:last-child{border:none}
+.cb{width:24px;height:24px;border-radius:8px;border:2.5px solid #ccc;display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0}
+.cl-item.done .cb{background:linear-gradient(135deg,var(--p),var(--acc));border-color:transparent}
+.cl-item.done .cb::after{content:'✓';color:#fff;font-size:.8em;font-weight:800}
+.cl-item.done .cl-label{text-decoration:line-through;color:#b2bec3}
+.cl-label{font-size:.9em}
+.prog-bar{height:7px;background:#eee;border-radius:10px;margin-top:16px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--acc));border-radius:10px;transition:width .5s;width:0}
+.prog-txt{text-align:right;font-size:.78em;color:var(--gray);margin-top:5px}
+
+/* FAQ */
+.faq-wrap{max-width:800px;margin:0 auto}
+.faq{background:var(--card);border-radius:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid #f0f0f0;overflow:hidden}
+.faq-q{padding:16px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.93em;transition:background .2s}
+.faq-q:hover{background:#f8f7ff}
+.faq-q .arr{transition:transform .3s;color:var(--p);font-size:1.2em}
+.faq-q.open .arr{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 22px;color:var(--gray);font-size:.9em;line-height:1.7}
+.faq-a.open{max-height:400px;padding:0 22px 16px}
+
+/* RESOURCES */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
+.res-card{background:var(--card);border-radius:14px;padding:22px;box-shadow:var(--sh);border:1px solid #f0f0f0;text-align:center;transition:all .3s}
+.res-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(108,92,231,.15)}
+.res-icon{font-size:2em;margin-bottom:8px}
+.res-card h4{font-size:.95em;margin-bottom:4px}
+.res-card p{font-size:.8em;color:var(--gray)}
+
+/* FOOTER */
+.footer{background:linear-gradient(135deg,#2d3436,#636e72);color:#ddd;text-align:center;padding:40px 20px;margin-top:60px}
+.footer a{color:var(--warm)}
+.footer p{font-size:.82em;opacity:.7;margin-top:14px}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){
+  .hero h1{font-size:1.8em}
+  .stats{gap:16px}
+  .stat-n{font-size:1.8em}
+  .step{flex-direction:column;gap:12px}
+  .step-num{width:40px;height:40px;font-size:.95em}
+  .lang-sel{gap:3px}
+  .lang-btn{padding:4px 7px;font-size:.7em}
+  .res-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">StudyUSA Guide</div>
+  <div class="lang-sel" id="langSel"></div>
+</nav>
+
+<section class="hero">
+  <span class="hero-emoji">🎓</span>
+  <div class="hero-tag" id="heroTag"></div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroDesc"></p>
+  <a href="#steps" class="cta" id="heroCta"></a>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">4,000+</div><div class="stat-l" data-i18n="statUni"></div></div>
+  <div class="stat"><div class="stat-n">1M+</div><div class="stat-l" data-i18n="statStudents"></div></div>
+  <div class="stat"><div class="stat-n">F-1</div><div class="stat-l" data-i18n="statVisa"></div></div>
+</div>
+
+<section class="section" id="steps">
+  <div class="stitle" data-i18n="stepsTitle"></div>
+  <div class="ssub" data-i18n="stepsSub"></div>
+  <div class="steps" id="stepsList"></div>
+</section>
+
+<section class="section" id="checklist">
+  <div class="stitle" data-i18n="clTitle"></div>
+  <div class="ssub" data-i18n="clSub"></div>
+  <div class="cl-box">
+    <h3 data-i18n="clHead"></h3>
+    <div id="clList"></div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-txt" id="progTxt"></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="stitle" data-i18n="faqTitle"></div>
+  <div class="ssub" data-i18n="faqSub"></div>
+  <div class="faq-wrap" id="faqList"></div>
+</section>
+
+<section class="section">
+  <div class="stitle" data-i18n="resTitle"></div>
+  <div class="ssub" data-i18n="resSub"></div>
+  <div class="res-grid" id="resGrid"></div>
+</section>
+
+<footer class="footer">
+  <div class="logo" style="color:#fff;font-size:1.4em;-webkit-text-fill-color:#fff">StudyUSA Guide</div>
+  <p data-i18n="footerTxt"></p>
+</footer>
+
+<script>
+const L={
+en:{
+  tag:"🌍 Guide for International Students 2025–2026",
+  title:"Your Step-by-Step Guide\nto US Universities",
+  desc:"Everything international students need to know — from choosing a school to getting your F-1 visa.",
+  cta:"Get Started →",
+  statUni:"Accredited Universities",statStudents:"Int'l Students in the US",statVisa:"Student Visa",
+  stepsTitle:"7 Steps to Enrollment",stepsSub:"Follow each step to achieve your dream of studying in the USA",
+  steps:[
+    {h:"Research & Choose Universities",p:"Explore rankings, programs, locations, and tuition. Use sites like College Board, US News, and Niche to compare options.",t:"💡 Apply to 6–10 schools: reach, match, and safety"},
+    {h:"Prepare for Standardized Tests",p:"Most universities require TOEFL/IELTS for English proficiency. Some programs also need GRE or GMAT scores.",t:"📅 Register 3–6 months in advance"},
+    {h:"Gather Required Documents",p:"Transcripts, diplomas, letters of recommendation, essays (Statement of Purpose), financial documents, and passport copy.",t:"📋 Start collecting early — translations take time"},
+    {h:"Submit Applications",p:"Apply through Common App, Coalition App, or university portals. Pay attention to deadlines — Early Action, Regular, Rolling.",t:"⏰ Early deadlines: Nov 1–15, Regular: Jan 1–15"},
+    {h:"Secure Funding & Scholarships",p:"Research scholarships, assistantships, and financial aid. Many schools offer merit-based aid to international students.",t:"💰 Check EducationUSA and university financial aid pages"},
+    {h:"Receive I-20 & Apply for F-1 Visa",p:"After acceptance, your school issues Form I-20. Pay the SEVIS fee, complete DS-160, and schedule your visa interview at the US Embassy.",t:"🛂 Book visa interview 2–3 months before travel"},
+    {h:"Prepare to Arrive",p:"Book flights, arrange housing, attend orientation. Register for courses, get health insurance, and open a US bank account.",t:"✈️ Arrive 1–2 weeks before classes start"}
+  ],
+  clTitle:"Your Checklist",clSub:"Track your progress",clHead:"Application Checklist",
+  cl:["Research universities","Take TOEFL/IELTS","Prepare transcripts","Write personal essay","Submit applications","Apply for scholarships","Receive I-20","Pay SEVIS fee (I-901)","Complete DS-160 form","Attend visa interview","Book flights","Arrange housing"],
+  faqTitle:"Frequently Asked Questions",faqSub:"Common questions answered",
+  faq:[
+    {q:"How much does it cost to study in the US?",a:"Tuition ranges from $10,000–$60,000+ per year depending on the school. Living expenses add $10,000–$18,000 annually. Many schools offer financial aid to international students."},
+    {q:"Can I work while studying on an F-1 visa?",a:"Yes, F-1 students can work on-campus up to 20 hours/week during the semester. After your first year, you may qualify for CPT or OPT for off-campus work related to your field."},
+    {q:"What TOEFL score do I need?",a:"Most universities require 80–100+ on TOEFL iBT or 6.5–7.0+ IELTS. Top universities may require higher scores. Some schools offer conditional admission with English programs."},
+    {q:"How long does the visa process take?",a:"Plan 2–4 months. After receiving your I-20, pay SEVIS ($350), complete DS-160, and schedule an interview. Processing times vary by embassy."}
+  ],
+  resTitle:"Useful Resources",resSub:"Helpful links and tools",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"Official US government resource"},
+    {icon:"📊",h:"College Board",p:"Search & compare schools"},
+    {icon:"📝",h:"Common App",p:"Apply to 1000+ schools"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"Visa & immigration info"}
+  ],
+  footerTxt:"Made with ❤️ for international students worldwide",
+  prog:"complete"
+},
+ru:{
+  tag:"🌍 Гид для иностранных студентов 2025–2026",
+  title:"Пошаговое руководство\nпо поступлению в США",
+  desc:"Всё, что нужно знать международным студентам — от выбора вуза до получения визы F-1.",
+  cta:"Начать →",
+  statUni:"Аккредитованных вузов",statStudents:"Иностр. студентов в США",statVisa:"Студенческая виза",
+  stepsTitle:"7 шагов к зачислению",stepsSub:"Следуйте каждому шагу к мечте об учёбе в Америке",
+  steps:[
+    {h:"Исследуйте и выберите университеты",p:"Изучите рейтинги, программы, расположение и стоимость. Используйте College Board, US News и Niche для сравнения.",t:"💡 Подавайте в 6–10 вузов: амбициозные, средние и запасные"},
+    {h:"Подготовьтесь к тестам",p:"Большинство вузов требуют TOEFL/IELTS. Некоторые программы также требуют GRE или GMAT.",t:"📅 Регистрируйтесь за 3–6 месяцев"},
+    {h:"Соберите документы",p:"Транскрипты, дипломы, рекомендательные письма, эссе (Statement of Purpose), финансовые документы, копия паспорта.",t:"📋 Начните заранее — переводы занимают время"},
+    {h:"Подайте заявки",p:"Через Common App, Coalition App или порталы вузов. Следите за дедлайнами — Early Action, Regular, Rolling.",t:"⏰ Ранние дедлайны: 1–15 ноября, обычные: 1–15 января"},
+    {h:"Найдите финансирование",p:"Исследуйте стипендии, ассистентуры и финансовую помощь. Многие вузы предлагают помощь иностранным студентам.",t:"💰 Проверьте EducationUSA и страницы финпомощи вузов"},
+    {h:"Получите I-20 и подайте на визу F-1",p:"После принятия вуз выдаёт форму I-20. Оплатите SEVIS, заполните DS-160 и запишитесь на собеседование в посольство.",t:"🛂 Запишитесь на визу за 2–3 месяца до поездки"},
+    {h:"Подготовьтесь к приезду",p:"Забронируйте билеты, найдите жильё, пройдите ориентацию. Зарегистрируйтесь на курсы, оформите страховку, откройте счёт.",t:"✈️ Приезжайте за 1–2 недели до занятий"}
+  ],
+  clTitle:"Ваш чеклист",clSub:"Отслеживайте прогресс",clHead:"Чеклист подачи",
+  cl:["Изучить университеты","Сдать TOEFL/IELTS","Подготовить транскрипты","Написать эссе","Подать заявки","Подать на стипендии","Получить I-20","Оплатить SEVIS (I-901)","Заполнить DS-160","Пройти собеседование на визу","Забронировать билеты","Найти жильё"],
+  faqTitle:"Часто задаваемые вопросы",faqSub:"Ответы на популярные вопросы",
+  faq:[
+    {q:"Сколько стоит обучение в США?",a:"Стоимость — от $10,000 до $60,000+ в год. Проживание добавляет $10,000–$18,000. Многие вузы предлагают финансовую помощь иностранцам."},
+    {q:"Можно ли работать на визе F-1?",a:"Да, можно работать в кампусе до 20 часов/неделю. После первого года возможны CPT или OPT для работы по специальности."},
+    {q:"Какой балл TOEFL нужен?",a:"Обычно 80–100+ iBT или 6.5–7.0+ IELTS. Топ-вузы требуют больше. Некоторые предлагают условное зачисление с языковыми курсами."},
+    {q:"Сколько длится процесс визы?",a:"Планируйте 2–4 месяца. После I-20 оплатите SEVIS ($350), заполните DS-160 и запишитесь на интервью."}
+  ],
+  resTitle:"Полезные ресурсы",resSub:"Ссылки и инструменты",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"Официальный ресурс правительства США"},
+    {icon:"📊",h:"College Board",p:"Поиск и сравнение вузов"},
+    {icon:"📝",h:"Common App",p:"Подача в 1000+ вузов"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"Информация о визах"}
+  ],
+  footerTxt:"Сделано с ❤️ для иностранных студентов по всему миру",
+  prog:"выполнено"
+},
+uk:{
+  tag:"🌍 Гід для іноземних студентів 2025–2026",
+  title:"Покрокове керівництво\nзі вступу до США",
+  desc:"Все, що потрібно знати міжнародним студентам — від вибору ВНЗ до отримання візи F-1.",
+  cta:"Почати →",
+  statUni:"Акредитованих ВНЗ",statStudents:"Іноземних студентів у США",statVisa:"Студентська віза",
+  stepsTitle:"7 кроків до зарахування",stepsSub:"Дотримуйтесь кожного кроку до мрії про навчання в Америці",
+  steps:[
+    {h:"Досліджуйте та оберіть університети",p:"Вивчіть рейтинги, програми, розташування та вартість. Використовуйте College Board, US News і Niche.",t:"💡 Подавайте в 6–10 ВНЗ"},
+    {h:"Підготуйтесь до тестів",p:"Більшість ВНЗ вимагають TOEFL/IELTS. Деякі програми також потребують GRE або GMAT.",t:"📅 Реєструйтесь за 3–6 місяців"},
+    {h:"Зберіть документи",p:"Транскрипти, дипломи, рекомендаційні листи, есе, фінансові документи, копія паспорта.",t:"📋 Почніть заздалегідь — переклади потребують часу"},
+    {h:"Подайте заявки",p:"Через Common App, Coalition App або портали ВНЗ. Слідкуйте за дедлайнами.",t:"⏰ Ранні дедлайни: 1–15 листопада"},
+    {h:"Знайдіть фінансування",p:"Дослідіть стипендії та фінансову допомогу. Багато ВНЗ пропонують допомогу іноземним студентам.",t:"💰 Перевірте EducationUSA"},
+    {h:"Отримайте I-20 та подайте на візу F-1",p:"Після прийняття ВНЗ видає форму I-20. Оплатіть SEVIS, заповніть DS-160 і запишіться на співбесіду.",t:"🛂 Запишіться за 2–3 місяці"},
+    {h:"Підготуйтесь до приїзду",p:"Забронюйте квитки, знайдіть житло, пройдіть орієнтацію.",t:"✈️ Приїжджайте за 1–2 тижні до занять"}
+  ],
+  clTitle:"Ваш чекліст",clSub:"Відстежуйте прогрес",clHead:"Чекліст подачі",
+  cl:["Дослідити університети","Скласти TOEFL/IELTS","Підготувати транскрипти","Написати есе","Подати заявки","Подати на стипендії","Отримати I-20","Оплатити SEVIS","Заповнити DS-160","Пройти візову співбесіду","Забронювати квитки","Знайти житло"],
+  faqTitle:"Поширені запитання",faqSub:"Відповіді на популярні питання",
+  faq:[
+    {q:"Скільки коштує навчання в США?",a:"Від $10,000 до $60,000+ на рік. Проживання додає $10,000–$18,000. Багато ВНЗ пропонують фінансову допомогу."},
+    {q:"Чи можна працювати на візі F-1?",a:"Так, до 20 годин/тиждень у кампусі. Після першого року можливі CPT або OPT."},
+    {q:"Який бал TOEFL потрібен?",a:"Зазвичай 80–100+ iBT або 6.5–7.0+ IELTS."},
+    {q:"Скільки триває процес візи?",a:"Плануйте 2–4 місяці."}
+  ],
+  resTitle:"Корисні ресурси",resSub:"Посилання та інструменти",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"Офіційний ресурс уряду США"},
+    {icon:"📊",h:"College Board",p:"Пошук та порівняння ВНЗ"},
+    {icon:"📝",h:"Common App",p:"Подача в 1000+ ВНЗ"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"Інформація про візи"}
+  ],
+  footerTxt:"Зроблено з ❤️ для іноземних студентів по всьому світу",
+  prog:"виконано"
+},
+kk:{
+  tag:"🌍 Халықаралық студенттерге арналған нұсқаулық 2025–2026",
+  title:"АҚШ университеттеріне\nтүсу жөніндегі нұсқаулық",
+  desc:"Халықаралық студенттерге қажет барлық ақпарат — ЖОО таңдаудан F-1 визасын алуға дейін.",
+  cta:"Бастау →",
+  statUni:"Аккредиттелген ЖОО",statStudents:"АҚШ-тағы шетелдік студенттер",statVisa:"Студенттік виза",
+  stepsTitle:"Тіркелуге дейінгі 7 қадам",stepsSub:"Америкада оқу арманыңызға жету үшін әр қадамды орындаңыз",
+  steps:[
+    {h:"Университеттерді зерттеп таңдаңыз",p:"Рейтингтерді, бағдарламаларды, орналасқан жерін және құнын зерттеңіз.",t:"💡 6–10 ЖОО-ға өтініш беріңіз"},
+    {h:"Тесттерге дайындалыңыз",p:"Көптеген ЖОО TOEFL/IELTS талап етеді. Кейбір бағдарламалар GRE немесе GMAT қажет етеді.",t:"📅 3–6 ай бұрын тіркеліңіз"},
+    {h:"Құжаттарды жинаңыз",p:"Транскрипттер, дипломдар, ұсыныс хаттары, эссе, қаржылық құжаттар.",t:"📋 Ерте бастаңыз"},
+    {h:"Өтініштерді жіберіңіз",p:"Common App, Coalition App немесе ЖОО порталдары арқылы.",t:"⏰ Мерзімдерге назар аударыңыз"},
+    {h:"Қаржыландыру табыңыз",p:"Стипендиялар мен қаржылық көмекті зерттеңіз.",t:"💰 EducationUSA тексеріңіз"},
+    {h:"I-20 алыңыз және F-1 визасына өтініш беріңіз",p:"Қабылданғаннан кейін ЖОО I-20 нысанын береді. SEVIS төлеңіз, DS-160 толтырыңыз.",t:"🛂 2–3 ай бұрын жазылыңыз"},
+    {h:"Келуге дайындалыңыз",p:"Билеттерді брондаңыз, тұрғын үй табыңыз, бағдарлауға қатысыңыз.",t:"✈️ Сабақтан 1–2 апта бұрын келіңіз"}
+  ],
+  clTitle:"Сіздің тексеру тізіміңіз",clSub:"Прогресіңізді қадағалаңыз",clHead:"Өтініш тізімі",
+  cl:["Университеттерді зерттеу","TOEFL/IELTS тапсыру","Транскрипттер дайындау","Эссе жазу","Өтініштер жіберу","Стипендияларға өтіну","I-20 алу","SEVIS төлеу","DS-160 толтыру","Виза сұхбатынан өту","Билеттер брондау","Тұрғын үй табу"],
+  faqTitle:"Жиі қойылатын сұрақтар",faqSub:"Танымал сұрақтарға жауаптар",
+  faq:[
+    {q:"АҚШ-та оқу қанша тұрады?",a:"Жылына $10,000–$60,000+. Тұру шығыны $10,000–$18,000."},
+    {q:"F-1 визасымен жұмыс істеуге бола ма?",a:"Иә, кампуста аптасына 20 сағатқа дейін. Бірінші жылдан кейін CPT немесе OPT мүмкін."},
+    {q:"Қандай TOEFL балл қажет?",a:"Әдетте 80–100+ iBT немесе 6.5–7.0+ IELTS."},
+    {q:"Виза процесі қанша уақыт алады?",a:"2–4 ай жоспарлаңыз."}
+  ],
+  resTitle:"Пайдалы ресурстар",resSub:"Сілтемелер мен құралдар",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"АҚШ үкіметінің ресми ресурсы"},
+    {icon:"📊",h:"College Board",p:"ЖОО іздеу"},
+    {icon:"📝",h:"Common App",p:"1000+ ЖОО-ға өтініш беру"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"Виза ақпараты"}
+  ],
+  footerTxt:"Бүкіл әлемдегі халықаралық студенттер үшін ❤️ жасалған",
+  prog:"орындалды"
+},
+es:{
+  tag:"🌍 Guía para estudiantes internacionales 2025–2026",
+  title:"Guía paso a paso para\nestudiar en EE.UU.",
+  desc:"Todo lo que los estudiantes internacionales necesitan saber — desde elegir una universidad hasta obtener la visa F-1.",
+  cta:"Comenzar →",
+  statUni:"Universidades acreditadas",statStudents:"Estudiantes int'l en EE.UU.",statVisa:"Visa de estudiante",
+  stepsTitle:"7 pasos para inscribirte",stepsSub:"Sigue cada paso para lograr tu sueño de estudiar en Estados Unidos",
+  steps:[
+    {h:"Investiga y elige universidades",p:"Explora rankings, programas, ubicaciones y costos. Usa College Board, US News y Niche.",t:"💡 Aplica a 6–10 universidades"},
+    {h:"Prepárate para los exámenes",p:"La mayoría requiere TOEFL/IELTS. Algunos programas también necesitan GRE o GMAT.",t:"📅 Regístrate con 3–6 meses de anticipación"},
+    {h:"Reúne los documentos",p:"Transcripciones, diplomas, cartas de recomendación, ensayos, documentos financieros.",t:"📋 Comienza temprano — las traducciones toman tiempo"},
+    {h:"Envía las solicitudes",p:"A través de Common App, Coalition App o portales universitarios.",t:"⏰ Fechas límite tempranas: 1–15 de noviembre"},
+    {h:"Busca financiamiento",p:"Investiga becas y ayuda financiera. Muchas universidades ofrecen apoyo a estudiantes internacionales.",t:"💰 Revisa EducationUSA"},
+    {h:"Recibe el I-20 y solicita la visa F-1",p:"Después de ser aceptado, tu universidad emite el formulario I-20. Paga SEVIS, completa DS-160.",t:"🛂 Agenda tu cita 2–3 meses antes"},
+    {h:"Prepárate para llegar",p:"Reserva vuelos, busca alojamiento, asiste a orientación.",t:"✈️ Llega 1–2 semanas antes de clases"}
+  ],
+  clTitle:"Tu lista de verificación",clSub:"Sigue tu progreso",clHead:"Lista de solicitud",
+  cl:["Investigar universidades","Tomar TOEFL/IELTS","Preparar transcripciones","Escribir ensayo personal","Enviar solicitudes","Solicitar becas","Recibir I-20","Pagar SEVIS","Completar DS-160","Asistir a entrevista de visa","Reservar vuelos","Buscar alojamiento"],
+  faqTitle:"Preguntas frecuentes",faqSub:"Respuestas a dudas comunes",
+  faq:[
+    {q:"¿Cuánto cuesta estudiar en EE.UU.?",a:"La matrícula va de $10,000 a $60,000+ por año. Gastos de vida suman $10,000–$18,000."},
+    {q:"¿Puedo trabajar con visa F-1?",a:"Sí, hasta 20 horas/semana en campus. Después del primer año, CPT u OPT son posibles."},
+    {q:"¿Qué puntaje TOEFL necesito?",a:"Generalmente 80–100+ iBT o 6.5–7.0+ IELTS."},
+    {q:"¿Cuánto tarda el proceso de visa?",a:"Planifica 2–4 meses."}
+  ],
+  resTitle:"Recursos útiles",resSub:"Enlaces y herramientas",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"Recurso oficial del gobierno de EE.UU."},
+    {icon:"📊",h:"College Board",p:"Buscar y comparar universidades"},
+    {icon:"📝",h:"Common App",p:"Aplica a 1000+ universidades"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"Info de visas e inmigración"}
+  ],
+  footerTxt:"Hecho con ❤️ para estudiantes internacionales en todo el mundo",
+  prog:"completado"
+},
+zh:{
+  tag:"🌍 国际学生指南 2025–2026",
+  title:"美国大学申请\n分步指南",
+  desc:"国际学生需要了解的一切——从选择学校到获得F-1签证。",
+  cta:"开始 →",
+  statUni:"认可大学",statStudents:"在美国际学生",statVisa:"学生签证",
+  stepsTitle:"入学7个步骤",stepsSub:"按照每个步骤实现您的留美梦想",
+  steps:[
+    {h:"研究并选择大学",p:"探索排名、专业、地点和学费。使用College Board、US News和Niche进行比较。",t:"💡 申请6–10所学校"},
+    {h:"准备标准化考试",p:"大多数大学要求TOEFL/IELTS。部分项目还需要GRE或GMAT。",t:"📅 提前3–6个月报名"},
+    {h:"收集必要文件",p:"成绩单、毕业证、推荐信、个人陈述、财务证明、护照复印件。",t:"📋 尽早开始——翻译需要时间"},
+    {h:"提交申请",p:"通过Common App、Coalition App或大学门户网站申请。",t:"⏰ 早期截止日期：11月1–15日"},
+    {h:"寻找资金支持",p:"研究奖学金和经济援助。许多学校为国际学生提供资助。",t:"💰 查看EducationUSA"},
+    {h:"获取I-20并申请F-1签证",p:"被录取后，学校签发I-20表格。缴纳SEVIS费用，填写DS-160，预约签证面试。",t:"🛂 提前2–3个月预约"},
+    {h:"准备出发",p:"预订机票，安排住宿，参加迎新。注册课程，办理保险，开设银行账户。",t:"✈️ 开学前1–2周到达"}
+  ],
+  clTitle:"您的清单",clSub:"跟踪您的进度",clHead:"申请清单",
+  cl:["研究大学","考TOEFL/IELTS","准备成绩单","写个人陈述","提交申请","申请奖学金","获取I-20","缴纳SEVIS费","填写DS-160","参加签证面试","预订机票","安排住宿"],
+  faqTitle:"常见问题",faqSub:"解答常见疑问",
+  faq:[
+    {q:"在美国学习费用是多少？",a:"学费每年$10,000–$60,000+。生活费约$10,000–$18,000。"},
+    {q:"持F-1签证可以工作吗？",a:"可以，校内每周最多20小时。第一年后可申请CPT或OPT。"},
+    {q:"需要多少TOEFL分数？",a:"通常80–100+ iBT或6.5–7.0+ IELTS。"},
+    {q:"签证流程需要多久？",a:"计划2–4个月。"}
+  ],
+  resTitle:"实用资源",resSub:"链接和工具",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"美国政府官方资源"},
+    {icon:"📊",h:"College Board",p:"搜索和比较学校"},
+    {icon:"📝",h:"Common App",p:"申请1000+所学校"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"签证和移民信息"}
+  ],
+  footerTxt:"用 ❤️ 为全球国际学生制作",
+  prog:"已完成"
+},
+hi:{
+  tag:"🌍 अंतर्राष्ट्रीय छात्रों के लिए मार्गदर्शिका 2025–2026",
+  title:"अमेरिकी विश्वविद्यालयों में\nप्रवेश की चरण-दर-चरण मार्गदर्शिका",
+  desc:"अंतर्राष्ट्रीय छात्रों को जो कुछ जानना चाहिए — विश्वविद्यालय चुनने से F-1 वीज़ा प्राप्त करने तक।",
+  cta:"शुरू करें →",
+  statUni:"मान्यता प्राप्त विश्वविद्यालय",statStudents:"अमेरिका में अंतर्राष्ट्रीय छात्र",statVisa:"छात्र वीज़ा",
+  stepsTitle:"नामांकन के 7 चरण",stepsSub:"अमेरिका में पढ़ाई के सपने को पूरा करने के लिए हर कदम का पालन करें",
+  steps:[
+    {h:"विश्वविद्यालयों का अध्ययन और चयन करें",p:"रैंकिंग, कार्यक्रम, स्थान और ट्यूशन की जांच करें।",t:"💡 6–10 विश्वविद्यालयों में आवेदन करें"},
+    {h:"परीक्षाओं की तैयारी करें",p:"अधिकांश विश्वविद्यालयों को TOEFL/IELTS की आवश्यकता होती है।",t:"📅 3–6 महीने पहले पंजीकरण करें"},
+    {h:"दस्तावेज़ इकट्ठा करें",p:"ट्रांसक्रिप्ट, डिप्लोमा, सिफारिश पत्र, निबंध, वित्तीय दस्तावेज़।",t:"📋 जल्दी शुरू करें"},
+    {h:"आवेदन जमा करें",p:"Common App, Coalition App या विश्वविद्यालय पोर्टल के माध्यम से।",t:"⏰ समय सीमा पर ध्यान दें"},
+    {h:"वित्तपोषण खोजें",p:"छात्रवृत्ति और वित्तीय सहायता की जांच करें।",t:"💰 EducationUSA देखें"},
+    {h:"I-20 प्राप्त करें और F-1 वीज़ा के लिए आवेदन करें",p:"स्वीकृति के बाद, विश्वविद्यालय I-20 फॉर्म जारी करता है।",t:"🛂 2–3 महीने पहले अपॉइंटमेंट बुक करें"},
+    {h:"आगमन की तैयारी करें",p:"उड़ानें बुक करें, आवास खोजें, ओरिएंटेशन में भाग लें।",t:"✈️ कक्षाओं से 1–2 सप्ताह पहले पहुंचें"}
+  ],
+  clTitle:"आपकी चेकलिस्ट",clSub:"अपनी प्रगति ट्रैक करें",clHead:"आवेदन चेकलिस्ट",
+  cl:["विश्वविद्यालयों का अध्ययन","TOEFL/IELTS देना","ट्रांसक्रिप्ट तैयार करना","निबंध लिखना","आवेदन जमा करना","छात्रवृत्ति के लिए आवेदन","I-20 प्राप्त करना","SEVIS शुल्क भुगतान","DS-160 भरना","वीज़ा साक्षात्कार","उड़ानें बुक करना","आवास खोजना"],
+  faqTitle:"अक्सर पूछे जाने वाले प्रश्न",faqSub:"सामान्य प्रश्नों के उत्तर",
+  faq:[
+    {q:"अमेरिका में पढ़ाई की लागत कितनी है?",a:"ट्यूशन $10,000–$60,000+ प्रति वर्ष। रहने का खर्च $10,000–$18,000।"},
+    {q:"क्या F-1 वीज़ा पर काम कर सकते हैं?",a:"हां, कैंपस में 20 घंटे/सप्ताह तक। पहले साल के बाद CPT या OPT संभव है।"},
+    {q:"कितना TOEFL स्कोर चाहिए?",a:"आमतौर पर 80–100+ iBT या 6.5–7.0+ IELTS।"},
+    {q:"वीज़ा प्रक्रिया में कितना समय लगता है?",a:"2–4 महीने की योजना बनाएं।"}
+  ],
+  resTitle:"उपयोगी संसाधन",resSub:"लिंक और उपकरण",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"अमेरिकी सरकार का आधिकारिक संसाधन"},
+    {icon:"📊",h:"College Board",p:"स्कूल खोजें और तुलना करें"},
+    {icon:"📝",h:"Common App",p:"1000+ स्कूलों में आवेदन करें"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"वीज़ा और आव्रजन जानकारी"}
+  ],
+  footerTxt:"दुनिया भर के अंतर्राष्ट्रीय छात्रों के लिए ❤️ से बनाया गया",
+  prog:"पूर्ण"
+},
+ne:{
+  tag:"🌍 अन्तर्राष्ट्रिय विद्यार्थीहरूको लागि गाइड 2025–2026",
+  title:"अमेरिकी विश्वविद्यालयमा\nभर्ना हुने चरणबद्ध गाइड",
+  desc:"अन्तर्राष्ट्रिय विद्यार्थीहरूलाई चाहिने सबै कुरा — विश्वविद्यालय छान्नदेखि F-1 भिसा पाउनसम्म।",
+  cta:"सुरु गर्नुहोस् →",
+  statUni:"मान्यता प्राप्त विश्वविद्यालय",statStudents:"अमेरिकामा अन्तर्राष्ट्रिय विद्यार्थी",statVisa:"विद्यार्थी भिसा",
+  stepsTitle:"भर्नाका ७ चरण",stepsSub:"अमेरिकामा अध्ययनको सपना पूरा गर्न हरेक चरण पालना गर्नुहोस्",
+  steps:[
+    {h:"विश्वविद्यालयहरू अनुसन्धान गर्नुहोस्",p:"र्‍याङ्किङ, कार्यक्रम, स्थान र शुल्क अन्वेषण गर्नुहोस्।",t:"💡 ६–१० विश्वविद्यालयमा आवेदन दिनुहोस्"},
+    {h:"परीक्षाको तयारी गर्नुहोस्",p:"धेरै विश्वविद्यालयहरूलाई TOEFL/IELTS चाहिन्छ।",t:"📅 ३–६ महिना अगाडि दर्ता गर्नुहोस्"},
+    {h:"कागजातहरू जम्मा गर्नुहोस्",p:"ट्रान्सक्रिप्ट, डिप्लोमा, सिफारिस पत्र, निबन्ध, आर्थिक कागजात।",t:"📋 चाँडो सुरु गर्नुहोस्"},
+    {h:"आवेदन पठाउनुहोस्",p:"Common App, Coalition App वा विश्वविद्यालय पोर्टलमार्फत।",t:"⏰ समयसीमा ध्यान दिनुहोस्"},
+    {h:"वित्तीय सहायता खोज्नुहोस्",p:"छात्रवृत्ति र आर्थिक सहायता अनुसन्धान गर्नुहोस्।",t:"💰 EducationUSA हेर्नुहोस्"},
+    {h:"I-20 प्राप्त गर्नुहोस् र F-1 भिसाको लागि आवेदन दिनुहोस्",p:"स्वीकृति पछि विश्वविद्यालयले I-20 फारम जारी गर्छ।",t:"🛂 २–३ महिना अगाडि अपोइन्टमेन्ट बुक गर्नुहोस्"},
+    {h:"आगमनको तयारी गर्नुहोस्",p:"उडानहरू बुक गर्नुहोस्, बसोबास खोज्नुहोस्, ओरिएन्टेशनमा भाग लिनुहोस्।",t:"✈️ कक्षा सुरु हुनु भन्दा १–२ हप्ता अगाडि आउनुहोस्"}
+  ],
+  clTitle:"तपाईंको चेकलिस्ट",clSub:"तपाईंको प्रगति ट्र्याक गर्नुहोस्",clHead:"आवेदन चेकलिस्ट",
+  cl:["विश्वविद्यालय अनुसन्धान","TOEFL/IELTS दिनुहोस्","ट्रान्सक्रिप्ट तयार","निबन्ध लेख्नुहोस्","आवेदन पठाउनुहोस्","छात्रवृत्ति आवेदन","I-20 प्राप्त","SEVIS शुल्क भुक्तानी","DS-160 भर्नुहोस्","भिसा अन्तर्वार्ता","उडान बुक","बसोबास खोज्नुहोस्"],
+  faqTitle:"बारम्बार सोधिने प्रश्नहरू",faqSub:"सामान्य प्रश्नहरूको जवाफ",
+  faq:[
+    {q:"अमेरिकामा पढ्न कति खर्च लाग्छ?",a:"ट्युसन प्रति वर्ष $10,000–$60,000+। बस्ने खर्च $10,000–$18,000।"},
+    {q:"F-1 भिसामा काम गर्न सकिन्छ?",a:"हो, क्याम्पसमा हप्तामा २० घण्टासम्म। पहिलो वर्षपछि CPT वा OPT सम्भव छ।"},
+    {q:"कति TOEFL स्कोर चाहिन्छ?",a:"सामान्यतया 80–100+ iBT वा 6.5–7.0+ IELTS।"},
+    {q:"भिसा प्रक्रियामा कति समय लाग्छ?",a:"२–४ महिनाको योजना बनाउनुहोस्।"}
+  ],
+  resTitle:"उपयोगी स्रोतहरू",resSub:"लिङ्कहरू र उपकरणहरू",
+  res:[
+    {icon:"🌐",h:"EducationUSA",p:"अमेरिकी सरकारको आधिकारिक स्रोत"},
+    {icon:"📊",h:"College Board",p:"विद्यालय खोज्नुहोस्"},
+    {icon:"📝",h:"Common App",p:"1000+ विद्यालयमा आवेदन"},
+    {icon:"🛂",h:"USCIS / SEVP",p:"भिसा जानकारी"}
+  ],
+  footerTxt:"विश्वभरका अन्तर्राष्ट्रिय विद्यार्थीहरूको लागि ❤️ ले बनाइएको",
+  prog:"पूरा भयो"
+}
+};
+
+const langs=[
+  {code:"en",label:"English",flag:"🇺🇸"},
+  {code:"ru",label:"Русский",flag:"🇷🇺"},
+  {code:"uk",label:"Українська",flag:"🇺🇦"},
+  {code:"kk",label:"Қазақша",flag:"🇰🇿"},
+  {code:"es",label:"Español",flag:"🇪🇸"},
+  {code:"zh",label:"中文",flag:"🇨🇳"},
+  {code:"hi",label:"हिन्दी",flag:"🇮🇳"},
+  {code:"ne",label:"नेपाली",flag:"🇳🇵"}
+];
+
+let cur="en",checked=[];
+
+function init(){
+  const sel=document.getElementById("langSel");
+  langs.forEach(l=>{
+    const b=document.createElement("button");
+    b.className="lang-btn"+(l.code===cur?" active":"");
+    b.textContent=l.flag+" "+l.label;
+    b.onclick=()=>{cur=l.code;render();document.querySelectorAll(".lang-btn").forEach((x,i)=>x.classList.toggle("active",langs[i].code===cur))};
+    sel.appendChild(b);
+  });
+  render();
+}
+
+function render(){
+  const d=L[cur];
+  document.getElementById("heroTag").textContent=d.tag;
+  document.getElementById("heroTitle").innerHTML=d.title.replace(/\n/g,"<br>");
+  document.getElementById("heroDesc").textContent=d.desc;
+  document.getElementById("heroCta").textContent=d.cta;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.getAttribute("data-i18n");
+    if(d[k])el.textContent=d[k];
+  });
+  // Steps
+  const sl=document.getElementById("stepsList");
+  sl.innerHTML="";
+  d.steps.forEach((s,i)=>{
+    const div=document.createElement("div");
+    div.className="step";
+    div.style.animationDelay=(.1+i*.07)+"s";
+    div.innerHTML=`<div class="step-num">${i+1}</div><div class="step-card"><h3>${s.h}</h3><p>${s.p}</p><div class="tip">${s.t}</div></div>`;
+    sl.appendChild(div);
+  });
+  // Checklist
+  const cl=document.getElementById("clList");
+  cl.innerHTML="";
+  d.cl.forEach((c,i)=>{
+    const div=document.createElement("div");
+    div.className="cl-item"+(checked.includes(i)?" done":"");
+    div.innerHTML=`<div class="cb"></div><span class="cl-label">${c}</span>`;
+    div.onclick=()=>{
+      if(checked.includes(i))checked=checked.filter(x=>x!==i);
+      else checked.push(i);
+      render();
+    };
+    cl.appendChild(div);
+  });
+  const pct=d.cl.length?Math.round(checked.length/d.cl.length*100):0;
+  document.getElementById("progFill").style.width=pct+"%";
+  document.getElementById("progTxt").textContent=pct+"% "+d.prog;
+  // FAQ
+  const fl=document.getElementById("faqList");
+  fl.innerHTML="";
+  d.faq.forEach((f,i)=>{
+    const div=document.createElement("div");
+    div.className="faq";
+    div.innerHTML=`<div class="faq-q" onclick="toggleFaq(this)"><span>${f.q}</span><span class="arr">▼</span></div><div class="faq-a">${f.a}</div>`;
+    fl.appendChild(div);
+  });
+  // Resources
+  const rg=document.getElementById("resGrid");
+  rg.innerHTML="";
+  d.res.forEach(r=>{
+    const div=document.createElement("div");
+    div.className="res-card";
+    div.innerHTML=`<div class="res-icon">${r.icon}</div><h4>${r.h}</h4><p>${r.p}</p>`;
+    rg.appendChild(div);
+  });
+}
+
+function toggleFaq(el){
+  el.classList.toggle("open");
+  el.nextElementSibling.classList.toggle("open");
+}
+
+init();
+</script>
+</body>
+</html>
